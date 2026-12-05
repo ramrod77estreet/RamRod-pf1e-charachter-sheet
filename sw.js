@@ -1,5 +1,5 @@
-// Service worker di «Scheda di Ram Rod»: tiene tutto sul dispositivo per giocare senza rete. Versione 46d1c8035b
-const PRE = "ramrod-", CACHE = PRE + "46d1c8035b";
+// Service worker di «Scheda di Ram Rod»: tiene tutto sul dispositivo per giocare senza rete. Versione 9a545fbbfe
+const PRE = "ramrod-", CACHE = PRE + "9a545fbbfe";
 const FILE = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILE)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith(PRE) && x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())); });
